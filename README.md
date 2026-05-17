@@ -1,7 +1,4 @@
 # VisionAI
-VisionAI is a modern futuristic AI Image Generator website built with HTML, CSS, and JavaScript. It features a premium dark UI, smooth animations, glassmorphism effects, responsive design, and a realistic AI startup experience inspired by OpenAI and Leonardo AI.
-
-# VisionAI
 
 VisionAI is a modern AI Image Generator website built with HTML, CSS, and JavaScript.
 
@@ -24,4 +21,3 @@ How to use:
 5. Download your AI-generated image
 
 Perfect for AI startups, SaaS projects, and digital product marketplaces.
-

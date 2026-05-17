@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VisionAI – Next‑Gen AI Image Generator</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background canvas for particles -->
+  <canvas id="particles-canvas"></canvas>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <div class="content">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="logo">VisionAI</div>
+      <div class="nav-actions">
+        <button id="openSettingsBtn" class="btn-outline-glass"><i class="fas fa-key"></i> API Key</button>
+        <a href="#ai-generator" class="btn-outline-glass hidden-mobile">Generate</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container text-center">
+        <h1 class="hero-title">Generate Stunning<br>AI Images Instantly</h1>
+        <p class="hero-sub">VisionAI turns your imagination into breathtaking visuals. Next‑gen diffusion models with ultra HD & creative styles.</p>
+        <div class="hero-badges">
+          <span><i class="fas fa-check-circle"></i> No credit card required</span>
+          <span><i class="fas fa-bolt"></i> Generate in seconds</span>
+          <span><i class="fas fa-microchip"></i> Powered by next‑gen AI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE AI GENERATOR UI -->
+    <section id="ai-generator" class="section-generator">
+      <div class="container">
+        <div class="glass-card generator-card">
+          <h2 class="section-title">✨ AI Studio</h2>
+          <p class="section-sub">Describe your vision, choose a style & dimensions</p>
+          <textarea id="promptInput" rows="3" class="input-glass" placeholder="A cyberpunk samurai with neon katana, raining digital rain, ultra detailed..."></textarea>
+          <div class="generator-controls">
+            <div class="control-group">
+              <label>Style</label>
+              <select id="styleSelect" class="select-glass">
+                <option>Realistic</option><option>Anime</option><option>Cyberpunk</option>
+                <option>3D Render</option><option>Fantasy</option><option>Pixar Style</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>Size (DALL·E 3)</label>
+              <select id="sizeSelect" class="select-glass">
+                <option value="1024x1024">Square (1:1)</option>
+                <option value="1792x1024">Landscape (16:9)</option>
+                <option value="1024x1792">Portrait (9:16)</option>
+              </select>
+            </div>
+          </div>
+          <div class="generate-area">
+            <button id="generateBtn" class="btn-primary"><i class="fas fa-magic"></i> Generate Image</button>
+            <div id="loadingArea" class="loading-area hidden">
+              <div class="shimmer-bar"><div id="progressFill" class="progress-fill"></div></div>
+              <p><i class="fas fa-spinner fa-pulse"></i> AI is painting a masterpiece...</p>
+            </div>
+          </div>
+          <div id="resultContainer" class="result-container hidden">
+            <div class="result-card">
+              <img id="generatedImage" alt="AI generated art">
+              <div class="result-actions">
+                <button id="downloadImgBtn"><i class="fas fa-download"></i> Download</button>
+                <button id="copyLinkBtn"><i class="fas fa-link"></i> Copy Link</button>
+              </div>
+            </div>
+          </div>
+          <div id="recentGallery" class="recent-gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title text-center">Luxury Features</h2>
+        <div class="features-grid" id="featuresGrid"></div>
+      </div>
+    </section>
+
+    <!-- Showcase Masonry Gallery -->
+    <section class="showcase">
+      <div class="container">
+        <h2 class="section-title text-center">✨ Inspiration Gallery</h2>
+        <div class="masonry-grid" id="showcaseGrid"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+      <div class="container text-center">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps" id="stepsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Pricing Section with Monthly/Yearly Toggle -->
+    <section class="pricing">
+      <div class="container">
+        <div class="pricing-toggle" id="pricingToggle">
+          <span data-period="monthly" class="active">Monthly</span>
+          <span data-period="yearly">Yearly</span>
+        </div>
+        <div class="pricing-grid" id="pricingCards"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="section-title text-center">Trusted by Creators</h2>
+        <div class="testimonial-track" id="testimonialTrack"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="faq">
+      <div class="container">
+        <h2 class="section-title text-center">FAQs</h2>
+        <div id="faqContainer" class="faq-container"></div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+      <div class="container glass-card cta-card">
+        <h2 class="neon-text">Start Creating AI Art Today</h2>
+        <p>Unleash infinite imagination</p>
+        <div class="cta-form">
+          <input type="email" id="ctaEmail" placeholder="your@email.com">
+          <button id="ctaButton" class="btn-primary">Get Early Access <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div><h3>VisionAI</h3><p>Next‑gen AI generation</p></div>
+        <div><h4>Product</h4><ul><li>Generator</li><li>Pricing</li><li>API</li></ul></div>
+        <div><h4>Resources</h4><ul><li>Blog</li><li>Docs</li><li>Support</li></ul></div>
+        <div><h4>Subscribe</h4><div class="newsletter"><input type="email" placeholder="Email"><button><i class="fas fa-paper-plane"></i></button></div></div>
+      </div>
+      <div class="footer-bottom">© 2025 VisionAI — All rights reserved</div>
+    </footer>
+  </div>
+
+  <!-- API Key Modal -->
+  <div id="apiModal" class="modal hidden">
+    <div class="modal-content glass-card">
+      <h3><i class="fas fa-key"></i> OpenAI API Key</h3>
+      <p>Your key stays locally in your browser (localStorage). We never store it.</p>
+      <input type="password" id="apiKeyInput" class="input-glass" placeholder="sk-...">
+      <div class="modal-actions">
+        <button id="saveApiBtn" class="btn-primary">Save</button>
+        <button id="closeModalBtn" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
